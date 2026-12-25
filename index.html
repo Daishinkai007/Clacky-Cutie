@@ -1,0 +1,1077 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#eab54a;
+    --side:#cf9430;
+    --deep:#96700f;
+    --stem:#efe3c2;
+    --ink:#3d2b45;
+    --pink:#ff8fab;
+    --gold:#ffc94d;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html{ color-scheme: light; }
+  body{
+    margin:0;
+    font-family:"Nunito", system-ui, sans-serif;
+    color:var(--ink);
+    text-align:center;
+    overflow-x:hidden;
+    background:
+      radial-gradient(115% 85% at 50% 42%, transparent 55%, rgba(88,62,156,.22) 100%),
+      radial-gradient(900px 620px at 50% -8%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(620px 420px at 12% 4%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 65%),
+      radial-gradient(700px 500px at 88% 12%, rgba(255,143,171,.22), transparent 65%),
+      linear-gradient(180deg, #d9cdfc 0%, #c6b5f4 48%, #b9a6ef 100%);
+    min-height:100vh;
+  }
+  .bg-decor{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .bg-decor i{ position:absolute; border-radius:50%; filter:blur(2px); opacity:.55; animation:drift 11s ease-in-out infinite alternate; }
+  .bg-decor i:nth-child(1){ width:120px;height:120px; left:6%; top:12%; background:radial-gradient(circle at 32% 30%, #ffffff, var(--pink)); }
+  .bg-decor i:nth-child(2){ width:70px;height:70px; left:16%; top:58%; background:radial-gradient(circle at 32% 30%, #ffffff, #7ee7c4); animation-delay:-3s; }
+  .bg-decor i:nth-child(3){ width:92px;height:92px; right:8%; top:22%; background:radial-gradient(circle at 32% 30%, #ffffff, #b7a6ff); animation-delay:-6s; }
+  .bg-decor i:nth-child(4){ width:52px;height:52px; right:18%; top:66%; background:radial-gradient(circle at 32% 30%, #ffffff, var(--gold)); animation-delay:-1.5s; }
+  .bg-decor i:nth-child(5){ width:38px;height:38px; left:44%; top:6%; background:radial-gradient(circle at 32% 30%, #ffffff, var(--pink)); animation-delay:-8s; }
+  @keyframes drift{ from{ transform:translateY(-14px) } to{ transform:translateY(18px) } }
+
+  .wrap{ position:relative; z-index:1; max-width:980px; margin:0 auto; padding:26px 18px 40px; }
+
+  .hero .badge{
+    display:inline-block; font-family:"Baloo 2", sans-serif; font-weight:700; font-size:12.5px; letter-spacing:.14em;
+    color:#7a4a63; background:rgba(255,255,255,.75); border:2px solid rgba(255,255,255,.95);
+    padding:7px 16px; border-radius:999px; box-shadow:0 4px 0 rgba(180,120,160,.18), 0 8px 18px rgba(150,100,170,.12);
+  }
+  h1{
+    font-family:"Baloo 2", sans-serif; font-weight:800; margin:14px 0 4px;
+    font-size:clamp(44px, 9vw, 76px); line-height:1.02; letter-spacing:.01em; color:#4a3560;
+    text-shadow:0 3px 0 #fff, 0 6px 0 rgba(190,150,220,.35);
+  }
+  h1 span{
+    background:linear-gradient(120deg, var(--accent), var(--pink) 60%, #a78bfa);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:none; filter:drop-shadow(0 3px 0 rgba(255,255,255,.85)) drop-shadow(0 7px 0 rgba(190,150,220,.22));
+  }
+  .sub{ margin:6px auto 0; font-size:clamp(15px,2.4vw,18px); font-weight:800; color:#6f5a80; line-height:1.5; }
+  .sub b{ color:#b34a72; }
+  .real-pill{
+    display:inline-block; margin-top:10px; font-family:"Baloo 2", sans-serif; font-weight:800; font-size:12px; letter-spacing:.12em; color:#146c47;
+    background:linear-gradient(180deg,#eafff3,#c9f7dd); border:2px solid #fff; border-radius:999px; padding:5px 14px 6px;
+    box-shadow:0 3px 0 rgba(40,160,105,.35);
+  }
+
+  /* ---------- STAGE ---------- */
+  .stage{ position:relative; height:470px; margin-top:6px; }
+  .counter-chip{
+    position:absolute; top:14px; left:8px; z-index:6;
+    font-family:"Baloo 2", sans-serif; font-weight:800; font-size:15px; color:#7a4a63;
+    background:rgba(255,255,255,.85); border:2px solid #fff; border-radius:999px; padding:7px 16px;
+    box-shadow:0 4px 0 rgba(180,120,160,.20);
+  }
+  .counter-chip .combo{ color:#e85d8a; }
+  .speech{
+    position:absolute; top:8px; left:calc(50% + 86px); z-index:6; max-width:232px; text-align:left;
+    font-family:"Baloo 2", sans-serif; font-weight:700; font-size:15.5px; line-height:1.25; color:#5b4370;
+    background:#fff; border-radius:18px; padding:10px 15px;
+    box-shadow:0 4px 0 rgba(150,110,180,.22), 0 10px 22px rgba(140,100,180,.14);
+    pointer-events:none;
+  }
+  .speech::after{
+    content:""; position:absolute; left:14px; bottom:-7px; width:16px; height:16px; background:#fff;
+    transform:rotate(45deg); border-radius:3px; box-shadow:3px 3px 0 rgba(150,110,180,.10);
+  }
+  .speech.pop{ animation:pop .35s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes pop{ 0%{ transform:scale(.82) rotate(-2deg) } 100%{ transform:scale(1) rotate(0) } }
+  .celebrate{ position:absolute; left:50%; top:15%; transform:translateX(-50%); z-index:9; text-align:center; pointer-events:none; width:max-content; max-width:94%; }
+  .celebrate-word{ font-family:"Baloo 2", sans-serif; font-weight:800; font-size:clamp(36px, 7.5vw, 60px); line-height:1.05; letter-spacing:.01em; }
+  .celebrate-word span{ display:inline-block; background:linear-gradient(120deg, var(--accent), var(--pink) 55%, #a78bfa); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 0 rgba(255,255,255,.9)) drop-shadow(0 8px 14px rgba(150,100,180,.35)); }
+  .celebrate.show .celebrate-word span{ animation:letterPop .55s cubic-bezier(.34,1.56,.64,1) both; }
+  @keyframes letterPop{ 0%{ transform:translateY(26px) scale(.3) rotate(-8deg); opacity:0 } 60%{ transform:translateY(-6px) scale(1.18) rotate(3deg); opacity:1 } 100%{ transform:translateY(0) scale(1) rotate(0deg); opacity:1 } }
+  .celebrate-sub{ margin-top:2px; font-weight:900; font-size:clamp(13px, 2.4vw, 17px); letter-spacing:.3em; color:#6f5a80; text-shadow:0 2px 0 rgba(255,255,255,.8); }
+  .celebrate.show .celebrate-sub{ animation:letterPop .5s .25s cubic-bezier(.34,1.56,.64,1) both; }
+  .celebrate.show{ animation:celebrateOut 2.6s ease both; }
+  @keyframes celebrateOut{ 0%{ opacity:1 } 78%{ opacity:1 } 100%{ opacity:0; transform:translateX(-50%) translateY(-16px) } }
+
+  .float-note{ position:absolute; z-index:1; pointer-events:none; font-family:"Baloo 2", sans-serif; font-weight:800; animation:bobble 3.4s ease-in-out infinite; opacity:.75; }
+  @keyframes bobble{ 0%,100%{ transform:translateY(0) rotate(-6deg) } 50%{ transform:translateY(-12px) rotate(7deg) } }
+
+  .key-assist{ position:absolute; inset:0; transform-origin:50% 100%; }
+  .ground-shadow{
+    position:absolute; left:50%; bottom:2px; width:350px; height:38px; transform:translateX(-50%);
+    background:radial-gradient(ellipse at center, rgba(74,44,105,.40), transparent 68%);
+    border-radius:50%; transition:transform .15s ease, opacity .15s ease;
+  }
+  .stage.pressing .ground-shadow{ transform:translateX(-50%) scaleX(.8); opacity:.85; }
+  .key-shadow{
+    position:absolute; left:50%; bottom:64px; transform:translateX(-50%); z-index:1;
+    width:236px; height:28px; border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(60,35,100,.38), transparent 70%);
+    filter:blur(2px); transition:transform .15s ease, opacity .15s ease;
+  }
+  .stage.pressing .key-shadow{ transform:translateX(-50%) scale(.8); opacity:.65; }
+
+  .mat{
+    position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:3;
+    width:min(472px, 90%); height:58px; border-radius:24px;
+    background:linear-gradient(180deg, #a58fd6 0%, #8a72c4 55%, #7560b0 100%);
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.4), inset 0 -6px 12px rgba(0,0,0,.12), 0 12px 0 #5f4b96, 0 24px 28px rgba(80,55,140,.35);
+    display:flex; align-items:center; justify-content:space-between; padding:0 22px;
+    color:#f3ecff; font-family:"Baloo 2", sans-serif; font-weight:700; letter-spacing:.22em; font-size:13px;
+  }
+  .mat .led{ color:var(--pink); font-size:19px; text-shadow:0 0 10px var(--pink); animation:heartbeat 1.8s ease-in-out infinite; }
+  @keyframes heartbeat{ 0%,100%{ transform:scale(1) } 12%{ transform:scale(1.3) } 24%{ transform:scale(1) } }
+  .mat .screw{ width:11px; height:11px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, #9b93ad 60%, #5d5670); box-shadow:inset 0 -1px 2px rgba(0,0,0,.4); flex:none; }
+  .mat.pressing-glow{ filter:brightness(1.12); }
+
+  .housing{
+    position:absolute; left:50%; bottom:74px; transform:translateX(-50%); z-index:2;
+    width:168px; height:36px; border-radius:9px 9px 6px 6px;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--stem) 78%, white), var(--stem) 60%, color-mix(in srgb, var(--stem) 72%, black));
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.35), inset 0 -4px 8px rgba(0,0,0,.25);
+  }
+  .housing::before{ content:""; position:absolute; left:8px; right:8px; top:7px; height:3px; border-radius:99px; background:rgba(255,255,255,.38); box-shadow:0 3px 0 rgba(0,0,0,.14); }
+  .stem{
+    position:absolute; left:50%; bottom:110px; transform:translateX(-50%); z-index:2;
+    width:56px; height:22px; border-radius:6px 6px 0 0;
+    background:linear-gradient(180deg, color-mix(in srgb, var(--stem) 70%, white), var(--stem));
+    transition:background .3s;
+  }
+  .stem-plus{ position:absolute; left:50%; bottom:2px; transform:translateX(-50%); width:18px; height:18px; }
+  .stem-plus::before, .stem-plus::after{ content:""; position:absolute; background:rgba(30,16,40,.38); border-radius:3px; }
+  .stem-plus::before{ left:50%; top:0; width:6px; height:18px; transform:translateX(-50%); }
+  .stem-plus::after{ top:50%; left:0; height:6px; width:18px; transform:translateY(-50%); }
+
+  .key-float{
+    position:absolute; left:50%; bottom:44px; transform:translateX(-50%); z-index:4;
+    width:min(430px, 88vw); animation:floaty 3.4s ease-in-out infinite;
+  }
+  @keyframes floaty{ 0%,100%{ transform:translate(-50%,0) rotate(-.6deg) } 50%{ transform:translate(-50%,-4px) rotate(.6deg) } }
+
+  .keycap{
+    --rx:0deg; --ry:0deg; --pressX:0px; --pressY:0px; --pressS:1;
+    position:relative; width:100%; aspect-ratio:360/300; cursor:pointer;
+    touch-action:none; user-select:none; -webkit-user-select:none; outline:none;
+    filter:none;
+    transform:perspective(820px) rotateX(var(--rx)) rotateY(var(--ry)) translate(var(--pressX), var(--pressY)) scale(var(--pressS));
+    transition:transform .26s cubic-bezier(.34,1.45,.64,1), filter .15s ease;
+  }
+  .keycap.pressed{
+    --pressX:0px; --pressY:8px; --pressS:.99;
+    transition-duration:.055s, .055s;
+    filter:none;
+  }
+  .keycap:focus-visible{ outline:3px dashed var(--pink); outline-offset:6px; border-radius:18px; }
+  .keycap svg{ display:block; width:100%; height:100%; overflow:visible; }
+  /* single soft keycap: press dips it down, shadow tightens */
+  .keycap #gCap{ transition:transform .28s cubic-bezier(.34,1.45,.64,1); transform-box:fill-box; transform-origin:50% 100%; }
+  .keycap.pressed #gCap{ transition-duration:.06s; transform:translateY(12px) scale(1.03,.94); }
+  #gShadow{ transform-box:fill-box; transform-origin:center; transition:transform .2s ease, opacity .2s ease; }
+  .keycap.pressed #gShadow{ transform:scale(.82); opacity:.8; }
+  #gShadowCore{ transform-box:fill-box; transform-origin:center; transition:transform .2s ease, opacity .2s ease; }
+  .keycap.pressed #gShadowCore{ transform:scale(.78); opacity:.75; }
+  .keycap:hover{ filter:brightness(1.04); }
+  .stem-top{ fill:color-mix(in srgb, var(--stem) 62%, white); transition:fill .35s ease; }
+  .stem-front{ fill:var(--stem); transition:fill .35s ease; }
+  .stem-right{ fill:color-mix(in srgb, var(--stem) 68%, black); transition:fill .35s ease; }
+  .bot-rim{ fill:color-mix(in srgb, var(--side) 82%, white); transition:fill .35s ease; }
+  .bot-cavity{ fill:color-mix(in srgb, var(--deep) 62%, black); transition:fill .35s ease; }
+  .bot-dark{ fill:color-mix(in srgb, var(--deep) 68%, black); transition:fill .35s ease; }
+  .keycap stop{ transition:stop-color .35s ease; }
+  .f-idle, .f-happy{ transition:opacity .13s ease, transform .18s cubic-bezier(.34,1.56,.64,1); transform-box:fill-box; transform-origin:center; }
+  .f-happy{ opacity:0; transform:scale(.75) rotate(-4deg); }
+  .keycap.pressed .f-idle{ opacity:0; transform:scale(.8) rotate(3deg); }
+  .keycap.pressed .f-happy{ opacity:1; transform:scale(1) rotate(0deg); }
+  .svg-letter{ font-family:"Baloo 2", "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif; font-weight:800; font-size:30px; fill:color-mix(in srgb, var(--deep) 85%, #5b4370); }
+  .svg-sub{ font-family:"Baloo 2", sans-serif; font-weight:700; font-size:10.5px; letter-spacing:3.5px; fill:color-mix(in srgb, var(--deep) 70%, #8a739e); opacity:.9; }
+  .face .eye{ transform-box:fill-box; transform-origin:center; transition:transform .07s ease; }
+  .keycap.blink .eye{ transform:scaleY(.12); }
+  .face .pupil{ transform:translate(var(--lookX,0px), var(--lookY,0px)); transition:transform .18s ease; }
+
+  .particles{ position:absolute; inset:0; overflow:visible; pointer-events:none; z-index:8; }
+  .particle{ position:absolute; font-family:"Baloo 2", sans-serif; font-weight:800; pointer-events:none; text-shadow:0 2px 0 rgba(255,255,255,.7); }
+
+  .hint{ position:relative; z-index:2; margin:2px 0 0; font-weight:800; font-size:13.5px; color:#8a739e; }
+  .hint kbd{
+    font-family:"Baloo 2", sans-serif; font-size:11.5px; font-weight:800; color:#7a4a63;
+    background:#fff; border:2px solid #fff; border-radius:8px; padding:2px 9px 3px;
+    box-shadow:0 3px 0 rgba(180,120,160,.35);
+  }
+
+  /* ---------- NOW PLAYING + CONTROLS ---------- */
+  .card{
+    background:rgba(255,255,255,.78); border:2px solid #fff; border-radius:26px;
+    box-shadow:0 5px 0 rgba(180,140,205,.16), 0 16px 34px rgba(140,100,180,.13);
+    backdrop-filter:blur(3px);
+  }
+  .now-card{ margin-top:14px; padding:18px 22px; display:flex; flex-wrap:wrap; gap:14px 26px; align-items:center; justify-content:space-between; text-align:left; }
+  .now-left{ display:flex; gap:16px; align-items:center; min-width:260px; flex:1; }
+  .now-stem{
+    flex:none; width:62px; height:62px; border-radius:18px; position:relative;
+    background:linear-gradient(150deg, #ffffff, color-mix(in srgb, var(--accent) 30%, white));
+    box-shadow:inset 0 3px 0 #fff, inset 0 -8px 14px color-mix(in srgb, var(--accent) 30%, transparent), 0 5px 0 var(--side), 0 9px 0 var(--deep), 0 14px 16px rgba(80,50,120,.25);
+  }
+  .now-stem::before, .now-stem::after{ content:""; position:absolute; left:50%; top:50%; background:var(--stem); border-radius:3px; opacity:.85; }
+  .now-stem::before{ width:8px; height:26px; transform:translate(-50%,-50%); }
+  .now-stem::after{ width:26px; height:8px; transform:translate(-50%,-50%); }
+  .now-kicker{ font-family:"Baloo 2", sans-serif; font-weight:700; font-size:11px; letter-spacing:.2em; color:#e85d8a; }
+  .now-kicker.real{ color:#1d9d6b; }
+  .now-card h2{ font-family:"Baloo 2", sans-serif; font-weight:800; font-size:26px; margin:1px 0 2px; color:#4a3560; line-height:1.15; }
+  .now-card p{ margin:0; font-weight:700; font-size:14px; color:#77618c; line-height:1.45; max-width:430px; }
+  .specs{ display:flex; flex-wrap:wrap; gap:8px; }
+  .spec{ background:#fff; border-radius:16px; padding:8px 14px 9px; box-shadow:0 3px 0 rgba(180,140,205,.18); min-width:86px; }
+  .spec .k{ font-family:"Baloo 2", sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; color:#b08bb5; }
+  .spec .v{ font-family:"Baloo 2", sans-serif; font-weight:800; font-size:16.5px; color:#5b4370; line-height:1.2; }
+
+  .controls{ margin-top:14px; padding:14px 20px; display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; justify-content:space-between; }
+  .ctl{ display:flex; align-items:center; gap:10px; font-family:"Baloo 2", sans-serif; font-weight:700; font-size:14.5px; color:#6f5a80; }
+  input[type=range]{ -webkit-appearance:none; appearance:none; width:150px; height:12px; border-radius:99px; background:linear-gradient(90deg, var(--accent), var(--pink)); box-shadow:inset 0 2px 4px rgba(90,40,90,.25); outline:none; cursor:pointer; }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, #ffd7e6 55%, var(--pink)); border:3px solid #fff; box-shadow:0 3px 0 rgba(180,100,150,.4), 0 5px 10px rgba(120,70,140,.3); cursor:grab; }
+  input[type=range]::-moz-range-thumb{ width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, #ffd7e6 55%, var(--pink)); border:3px solid #fff; box-shadow:0 3px 0 rgba(180,100,150,.4); cursor:grab; }
+  .vol-val{ font-weight:800; color:#b34a72; min-width:42px; text-align:left; }
+  .toggle{ position:relative; display:inline-flex; cursor:pointer; }
+  .toggle input{ position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
+  .toggle .track{ width:50px; height:28px; border-radius:99px; background:#ddd2ea; box-shadow:inset 0 2px 5px rgba(90,60,120,.25); position:relative; transition:background .2s; flex:none; }
+  .toggle .track::after{ content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, #f3d9ec); box-shadow:0 2px 4px rgba(90,60,120,.35); transition:transform .22s cubic-bezier(.34,1.56,.64,1); }
+  .toggle input:checked + .track{ background:linear-gradient(90deg, var(--accent), var(--pink)); }
+  .toggle input:checked + .track::after{ transform:translateX(22px); }
+  .toggle input:focus-visible + .track{ outline:3px solid var(--pink); outline-offset:2px; }
+  .dice-btn{
+    font-family:"Baloo 2", sans-serif; font-weight:800; font-size:15px; color:#7a3b57; cursor:pointer;
+    background:linear-gradient(180deg, #fff, #ffe3ef); border:2px solid #fff; border-radius:999px; padding:9px 20px 10px;
+    box-shadow:0 4px 0 #f3a8c4, 0 8px 16px rgba(200,110,160,.25); transition:transform .12s, box-shadow .12s;
+  }
+  .dice-btn:hover{ transform:translateY(-1px); }
+  .dice-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #f3a8c4; }
+
+  /* ---------- PICKER ---------- */
+  .picker-head{ margin-top:30px; }
+  .picker-head h2{ font-family:"Baloo 2", sans-serif; font-weight:800; font-size:clamp(26px,4.5vw,34px); margin:0; color:#4a3560; text-shadow:0 2px 0 #fff; }
+  .picker-head p{ margin:3px 0 0; font-weight:800; color:#9678a8; font-size:14px; }
+  .filters{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:16px 0 20px; }
+  .filter-btn{
+    font-family:"Baloo 2", sans-serif; font-weight:700; font-size:14px; color:#7a5c8f; cursor:pointer;
+    background:rgba(255,255,255,.8); border:2px solid #fff; border-radius:999px; padding:7px 18px 8px;
+    box-shadow:0 3px 0 rgba(180,140,205,.22); transition:transform .12s, background .15s, color .15s;
+  }
+  .filter-btn:hover{ transform:translateY(-1px); }
+  .filter-btn.active{ background:linear-gradient(120deg, var(--accent), var(--pink)); color:#fff; text-shadow:0 1px 2px rgba(120,40,80,.35); box-shadow:0 3px 0 rgba(180,100,150,.45); }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:16px; margin-top:16px; }
+  .switch-card{
+    font-family:"Nunito", sans-serif; text-align:center; cursor:pointer; position:relative;
+    background:rgba(255,255,255,.82); border:3px solid #fff; border-radius:24px; padding:18px 12px 15px;
+    box-shadow:0 5px 0 rgba(180,140,205,.16), 0 12px 24px rgba(140,100,180,.10);
+    transition:transform .16s cubic-bezier(.34,1.45,.64,1), box-shadow .16s, border-color .16s;
+  }
+  .switch-card:hover{ transform:translateY(-3px) rotate(-.5deg); }
+  .switch-card:active{ transform:translateY(1px) scale(.98); }
+  .switch-card.selected{ border-color:var(--pink); transform:translateY(-4px); box-shadow:0 6px 0 rgba(220,120,170,.4), 0 16px 30px rgba(200,110,170,.25); }
+  .switch-card.selected::after{
+    content:"♪ PLAYING"; position:absolute; top:-11px; right:12px;
+    font-family:"Baloo 2", sans-serif; font-size:10.5px; font-weight:800; letter-spacing:.1em; color:#fff;
+    background:linear-gradient(120deg, #ff8fab, #b34a72); border-radius:999px; padding:4px 10px;
+    box-shadow:0 3px 0 rgba(160,60,100,.4); transform:rotate(3deg);
+  }
+  .src-badge{ position:absolute; top:10px; left:10px; font-family:"Baloo 2", sans-serif; font-weight:800; font-size:9.5px; letter-spacing:.08em; color:#fff; border-radius:999px; padding:3px 9px 4px; }
+  .src-badge.real{ background:linear-gradient(120deg,#34c98e,#1d9d6b); box-shadow:0 2px 0 #14734d; }
+  .src-badge.synth{ background:linear-gradient(120deg,#b7a6c9,#8f7ba8); box-shadow:0 2px 0 #6f5a86; }
+  .mini-key{
+    display:block; width:58px; height:58px; margin:4px auto 10px; border-radius:17px; position:relative;
+    background:radial-gradient(120% 90% at 28% 16%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 55%), linear-gradient(150deg, #ffffff, color-mix(in srgb, var(--mini) 45%, white));
+    box-shadow:inset 0 2px 0 #fff, inset 0 -6px 10px color-mix(in srgb, var(--mini) 35%, transparent), 0 4px 0 var(--mini), 0 7px 0 color-mix(in srgb, var(--mini) 70%, black), 0 12px 14px rgba(80,50,120,.22);
+    transition:transform .16s cubic-bezier(.34,1.56,.64,1);
+  }
+  .switch-card:hover .mini-key{ transform:translateY(-2px) rotate(-3deg) scale(1.05); }
+  .switch-card.selected .mini-key{ animation:mini-bounce .5s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes mini-bounce{ 0%{ transform:translateY(0) } 40%{ transform:translateY(-7px) scale(1.06) } 100%{ transform:translateY(0) } }
+  .mini-plus{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:22px; height:22px; }
+  .mini-plus::before, .mini-plus::after{ content:""; position:absolute; border-radius:4px; }
+  .mini-plus::before{ left:50%; top:0; width:8px; height:22px; transform:translateX(-50%); background:var(--mini-stem); box-shadow:inset 0 2px 0 rgba(255,255,255,.4); }
+  .mini-plus::after{ top:50%; left:0; width:22px; height:8px; transform:translateY(-50%); background:var(--mini-stem); box-shadow:inset 0 2px 0 rgba(255,255,255,.4); }
+  .mini-plus i{ position:absolute; left:50%; top:50%; width:7px; height:7px; transform:translate(-50%,-50%); border-radius:2px; background:rgba(40,20,55,.4); z-index:1; }
+  .card-name{ display:block; font-family:"Baloo 2", sans-serif; font-weight:800; font-size:16.5px; color:#4a3560; line-height:1.2; }
+  .card-meta{ display:block; font-weight:800; font-size:12px; color:#a083b5; margin-top:2px; }
+  .card-tag{
+    display:inline-block; margin-top:9px; font-family:"Baloo 2", sans-serif; font-weight:700; font-size:11px; letter-spacing:.1em;
+    color:#fff; border-radius:999px; padding:4px 12px 5px;
+    background:linear-gradient(120deg, var(--mini), color-mix(in srgb, var(--mini) 72%, black));
+    text-shadow:0 1px 2px rgba(60,30,70,.3); box-shadow:0 3px 0 color-mix(in srgb, var(--mini) 65%, black);
+  }
+
+  footer{ margin-top:30px; font-weight:700; font-size:13px; color:#a083b5; line-height:1.6; }
+  footer b{ color:#8a6595; }
+
+  @media (max-width:640px){
+    .stage{ height:430px; }
+    .key-assist{ transform:scale(.82); }
+    .speech{ left:auto; right:2px; top:0; max-width:176px; font-size:13.5px; }
+    .counter-chip{ top:6px; }
+    .now-card{ text-align:center; }
+    .now-left{ justify-content:center; text-align:left; }
+    .specs{ justify-content:center; }
+    .controls{ justify-content:center; }
+    .grid{ grid-template-columns:repeat(auto-fill, minmax(148px, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .key-float, .float-note, .bg-decor i, .mat .led, .celebrate.show, .celebrate.show .celebrate-word span, .celebrate.show .celebrate-sub{ animation:none !important; }
+  }
+</style>
+
+<div class="bg-decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="badge">♡ SATISFYING SOUND GADGETS · Nº 01</div>
+    <h1>Clacky <span>Cutie</span></h1>
+    <p class="sub">One tiny 3D keyboard key, <b>real recorded switch sounds</b>.<br>Tap it, squash it, mash it — every press is a little performance.</p>
+    <div><span class="real-pill">● 12 REAL RECORDINGS + 4 SYNTHESIZED</span></div>
+  </header>
+
+  <section class="stage" id="stageEl" aria-label="The cute key stage">
+    <div class="counter-chip" id="countChipEl">♥ <span id="countEl">0</span> clacks <span class="combo" id="comboEl"></span></div>
+    <div class="speech" id="speechEl" aria-live="polite">Press me! Real sounds inside ♪</div>
+    <div class="celebrate" id="celebrateEl" hidden aria-live="polite"><div class="celebrate-word" id="celebrateWordEl"></div><div class="celebrate-sub" id="celebrateSubEl"></div></div>
+
+    <span class="float-note" style="left:10%;top:34%;font-size:26px;color:#ff8fab;">♪</span>
+    <span class="float-note" style="right:12%;top:44%;font-size:22px;color:#b7a6ff;animation-delay:-1.2s;">★</span>
+    <span class="float-note" style="left:20%;top:12%;font-size:18px;color:#ffc94d;animation-delay:-2s;">✦</span>
+    <span class="float-note" style="right:24%;top:16%;font-size:19px;color:#5ec9a7;animation-delay:-.6s;">♥</span>
+
+    <div class="key-assist" id="keyAssistEl">
+      <div class="key-float">
+        <div class="keycap" id="keycapEl" role="button" tabindex="0" aria-label="Press the cute 3D key to hear its sound. Spacebar and any physical key also work.">
+          <svg viewBox="0 0 360 300" aria-hidden="true">
+            <defs>
+              <radialGradient id="gradTop" cx="0.42" cy="0.3" r="0.95">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--accent) 36%, white)"/>
+                <stop offset="0.4" style="stop-color:color-mix(in srgb, var(--accent) 44%, white)"/>
+                <stop offset="0.75" style="stop-color:color-mix(in srgb, var(--accent) 54%, white)"/>
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--accent) 62%, white)"/>
+              </radialGradient>
+              <linearGradient id="gradFront" x1="0" y1="0" x2="0.35" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--accent) 46%, white)"/>
+                <stop offset="0.38" style="stop-color:var(--accent)"/>
+                <stop offset="0.78" style="stop-color:var(--side)"/>
+                <stop offset="1" style="stop-color:var(--deep)"/>
+              </linearGradient>
+              <linearGradient id="gradRight" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--side) 90%, white)"/>
+                <stop offset="0.5" style="stop-color:var(--side)"/>
+                <stop offset="1" style="stop-color:var(--deep)"/>
+              </linearGradient>
+              <linearGradient id="aoGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#462468" stop-opacity="0"/>
+                <stop offset="1" stop-color="#462468" stop-opacity="0.3"/>
+              </linearGradient>
+              <radialGradient id="shineGrad" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="shadowGrad" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#3c2864" stop-opacity="0.46"/>
+                <stop offset="0.55" stop-color="#3c2864" stop-opacity="0.2"/>
+                <stop offset="1" stop-color="#3c2864" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="blur2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
+              <filter id="blur7" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+              <filter id="blur12" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+              <filter id="matte" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n"/>
+                <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.5 0.5 0.5 0 0"/>
+              </filter>
+              <clipPath id="capClip">
+                <polygon points="185,32 298,105 185,178 72,105"/>
+                <polygon points="72,105 185,165 185,253 72,180"/>
+                <polygon points="185,165 298,105 298,180 185,253"/>
+              </clipPath>
+            </defs>
+
+            <ellipse id="gShadow" cx="185" cy="274" rx="134" ry="16" fill="url(#shadowGrad)"/>
+            <ellipse id="gShadowCore" cx="185" cy="270" rx="80" ry="10" fill="rgba(62,40,105,0.28)" filter="url(#blur7)"/>
+
+            <!-- one chunky soft keycap -->
+            <g id="gCap">
+              <polygon points="185,165 285,105 285,180 185,240" fill="url(#gradRight)" stroke="url(#gradRight)" stroke-width="22" stroke-linejoin="round"/>
+              <polygon points="85,105 185,165 185,240 85,180" fill="url(#gradFront)" stroke="url(#gradFront)" stroke-width="22" stroke-linejoin="round"/>
+              <polygon points="185,240 285,180 275,170 185,218" fill="url(#aoGrad)" opacity="0.75"/>
+              <polygon points="85,180 185,240 185,222 85,164" fill="url(#aoGrad)"/>
+              <path d="M185 165 L185 240" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.2" filter="url(#blur7)"/>
+              <g transform="matrix(0.62,0.372,0,1.15,76,107)">
+                <path d="M100 44 C86 32 76 24 76 15 C76 8 81 4 87 4 C93 4 97 7 100 11 C103 7 107 4 113 4 C119 4 124 8 124 15 C124 24 114 32 100 44 Z" fill="#ffffff" opacity="0.7"/>
+                <circle cx="34" cy="24" r="4" fill="#ffffff" opacity="0.45"/>
+                <circle cx="166" cy="24" r="4" fill="#ffffff" opacity="0.45"/>
+              </g>
+              <polygon points="185,45 285,105 185,165 85,105" fill="url(#gradTop)" stroke="url(#gradTop)" stroke-width="22" stroke-linejoin="round"/>
+              <polygon points="104,105 185,67 266,105 185,143" fill="rgba(255,255,255,0.1)" stroke="rgba(110,60,130,0.07)" stroke-width="6" stroke-linejoin="round" filter="url(#blur2)"/>
+              <ellipse cx="148" cy="88" rx="68" ry="22" transform="rotate(-16 148 88)" fill="#ffffff" opacity="0.45" filter="url(#blur12)"/>
+              <path d="M90 112 L182 171" fill="none" stroke="#4a2c66" stroke-width="9" stroke-linecap="round" opacity="0.16" filter="url(#blur7)"/>
+              <path d="M85 105 L185 165" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.35" filter="url(#blur2)"/>
+              <path d="M85 105 L185 45" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.5" filter="url(#blur2)"/>
+              <path d="M185 45 L285 105" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.25" filter="url(#blur2)"/>
+              <path d="M94 186 L176 232" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.38" filter="url(#blur2)"/>
+              <rect x="70" y="28" width="232" height="228" filter="url(#matte)" opacity="0.05" clip-path="url(#capClip)"/>
+              <g class="face" transform="matrix(0.5,-0.3,0.55,0.33,96.5,111.9)">
+                <ellipse cx="58" cy="13" rx="66" ry="17" transform="rotate(-10 58 13)" fill="url(#shineGrad)"/>
+                <text class="svg-letter" id="keyLetterEl" x="14" y="33">A</text>
+                <g class="f-idle">
+                  <ellipse cx="46" cy="94" rx="17" ry="11" fill="#ff8fab" opacity=".7"/>
+                  <ellipse cx="154" cy="94" rx="17" ry="11" fill="#ff8fab" opacity=".7"/>
+                  <g class="eye"><g class="pupil">
+                    <ellipse cx="68" cy="72" rx="10.5" ry="14.5" fill="#33272e"/>
+                    <circle cx="71.5" cy="66" r="3.6" fill="#fff"/>
+                  </g></g>
+                  <g class="eye"><g class="pupil">
+                    <ellipse cx="132" cy="72" rx="10.5" ry="14.5" fill="#33272e"/>
+                    <circle cx="135.5" cy="66" r="3.6" fill="#fff"/>
+                  </g></g>
+                  <path d="M87 92 Q100 106 113 92" fill="none" stroke="#33272e" stroke-width="5.5" stroke-linecap="round"/>
+                </g>
+                <g class="f-happy">
+                  <ellipse cx="44" cy="96" rx="19" ry="12" fill="#ff8fab" opacity=".85"/>
+                  <ellipse cx="156" cy="96" rx="19" ry="12" fill="#ff8fab" opacity=".85"/>
+                  <path d="M50 78 Q68 56 86 78" fill="none" stroke="#33272e" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M114 78 Q132 56 150 78" fill="none" stroke="#33272e" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M80 88 Q100 126 120 88 Q100 100 80 88 Z" fill="#8a3444"/>
+                  <path d="M90 105 Q100 114 110 105 Q100 100 90 105 Z" fill="#ff8fab"/>
+                  <path d="M26 52 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5 Z" fill="#ffc94d"/>
+                  <path d="M170 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#ffc94d"/>
+                </g>
+                <text class="svg-sub" id="keySubEl" x="100" y="141" text-anchor="middle">CREAM</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="particles" id="particleLayerEl" aria-hidden="true"></div>
+  </section>
+
+  <p class="hint"><kbd>SPACE</kbd> or <kbd>ANY&nbsp;KEY</kbd> works too · mash fast for a combo · drag on the key and release for the upstroke!</p>
+
+  <section class="card now-card" aria-live="polite">
+    <div class="now-left">
+      <div class="now-stem" id="nowStemEl" aria-hidden="true"></div>
+      <div>
+        <div class="now-kicker real" id="nowKickerEl">♪ REAL RECORDING</div>
+        <h2 id="nowNameEl">Kailh Cream</h2>
+        <p id="nowDescEl"></p>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="k">FEEL</div><div class="v" id="specFeelEl">—</div></div>
+      <div class="spec"><div class="k">FORCE</div><div class="v" id="specForceEl">—</div></div>
+      <div class="spec"><div class="k">SOUND</div><div class="v" id="specSoundEl">—</div></div>
+      <div class="spec"><div class="k">TRAVEL</div><div class="v" id="specTravelEl">—</div></div>
+    </div>
+  </section>
+
+  <section class="card controls">
+    <label class="ctl">♪ Volume
+      <input type="range" id="volInputEl" min="0" max="100" value="85" aria-label="Volume">
+      <span class="vol-val" id="volValEl">85%</span>
+    </label>
+    <label class="ctl">
+      <span class="toggle"><input type="checkbox" id="upToggleEl" checked aria-label="Play the key release upstroke sound"><span class="track"></span></span>
+      Upstroke sound
+    </label>
+    <label class="ctl">
+      <span class="toggle"><input type="checkbox" id="vibToggleEl" checked aria-label="Tiny vibration on press, on mobile"><span class="track"></span></span>
+      Tiny buzz
+    </label>
+    <button class="dice-btn" id="randomBtnEl" type="button">⚄ Surprise me!</button>
+  </section>
+
+  <section>
+    <div class="picker-head">
+      <h2>Pick your sound</h2>
+      <p>16 switches — most are real recordings from actual keyboards. Tap one to hear it!</p>
+    </div>
+    <div class="filters" id="filtersEl" role="group" aria-label="Filter switches by sound">
+      <button type="button" class="filter-btn active" data-filter="all">All sounds</button>
+      <button type="button" class="filter-btn" data-filter="clacky">Clacky</button>
+      <button type="button" class="filter-btn" data-filter="thocky">Thocky</button>
+      <button type="button" class="filter-btn" data-filter="creamy">Creamy</button>
+      <button type="button" class="filter-btn" data-filter="silent">Silent</button>
+      <button type="button" class="filter-btn" data-filter="tactile">Tactile</button>
+      <button type="button" class="filter-btn" data-filter="clicky">Clicky</button>
+      <button type="button" class="filter-btn" data-filter="softretro">Soft &amp; Retro</button>
+    </div>
+    <div class="grid" id="switchGridEl"></div>
+  </section>
+
+  <footer>
+    <b>12 switches are real recordings</b> of actual keyboards (via KBSIM, MIT — thank you tplai!), with 5 press variations randomized per hit like a real board.<br>
+    Silent, membrane &amp; scissor sounds are synthesized live — no clean recordings exist for those in the pack. Pro tip: slow down and listen for the <b>upstroke</b> when you let go.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= SWITCH LIBRARY =================
+     real: folder under src/audio/real/ (KBSIM recordings, MIT) or null = synthesized.
+     The synth recipe fields double as a fallback if a recording fails to load. */
+  var SWITCHES = [
+    { id:"cream", name:"Kailh Cream", short:"CREAM", feel:"Linear", force:"35g", sound:"Thocky pop", tag:"THOCKY POP", travel:"3.6mm", real:"cream", rate:1.0, rvol:1.0, lpReal:9000,
+      desc:"Real recording. The famous thocky linear — a deep, poppy bottom-out with a soft creamy finish. Deeply satisfying.",
+      accent:"#eab54a", side:"#cf9430", deep:"#96700f", stem:"#efe3c2", tags:["thocky","creamy"],
+      vol:.95, lp:2600, f0:510, f1:140, bg:.85, bd:.14, bdel:.016, cf:920, cg:.13, cd:.06, nf:1500, ntype:"lowpass", ng:.52, nd:.10,
+      kf:2800, kg:.07, kd:.03, kdel:.010, subG:.22, tapF:2200, tapG:.10, up:.42 },
+    { id:"mxblue", name:"Cherry MX Blue", short:"MX BLUE", feel:"Clicky", force:"60g", sound:"Crisp clack", tag:"CLACKY", travel:"4.0mm", real:"mxblue", rate:1.0, rvol:1.1, lpReal:15000,
+      desc:"Real recording. The classic loud click-bar snap over a plasticky clack — impossible to type quietly on.",
+      accent:"#5aa7ff", side:"#3b7fe0", deep:"#245aa8", stem:"#2f6fe4", tags:["clacky","clicky"],
+      vol:1.05, lp:12000, f0:310, f1:125, bg:.38, bd:.09, bdel:.020, cf:1850, cg:.24, cd:.06, nf:3400, ntype:"bandpass", nq:1.6, ng:.42, nd:.055,
+      kf:5400, kg:.95, kd:.05, kdel:.012, subG:.12, tapF:3200, tapG:.18, up:.55 },
+    { id:"topre", name:"Topre 45g", short:"TOPRE 45G", feel:"Dome", force:"45g", sound:"Soft tok", tag:"SOFT THOCK", travel:"3.8mm", real:"topre", rate:1.0, rvol:.95, lpReal:6500,
+      desc:"Real recording. Electro-capacitive rubber dome: a rounded, muffled tok with a soft pillow bottom-out.",
+      accent:"#a78bfa", side:"#8668d8", deep:"#5f439e", stem:"#b9a5f5", tags:["thocky","creamy","softretro"],
+      vol:.92, lp:1500, f0:250, f1:92, bg:.8, bd:.19, bdel:.022, batt:.012, cf:520, cg:.05, cd:.07, nf:720, ntype:"lowpass", ng:.5, nd:.14, natt:.008,
+      kf:1250, kg:.16, kd:.045, kdel:.020, subG:.25, tapF:900, tapG:.05, up:.30 },
+    { id:"alpaca", name:"Kailh Alpaca", short:"ALPACA", feel:"Linear", force:"62g", sound:"Creamy smooth", tag:"CREAMY", travel:"3.5mm", real:"alpaca", rate:1.0, rvol:.95, lpReal:10000,
+      desc:"Real recording. A pastel-pink-stemmed linear with a buttery-smooth travel and a soft creamy pop at the bottom.",
+      accent:"#f59ec4", side:"#e07aa3", deep:"#ad5280", stem:"#f2789f", tags:["creamy","thocky"],
+      vol:.95, lp:2400, f0:470, f1:135, bg:.82, bd:.13, bdel:.016, cf:880, cg:.12, cd:.06, nf:1350, ntype:"lowpass", ng:.5, nd:.095,
+      kf:2600, kg:.06, kd:.03, kdel:.010, subG:.2, tapF:2100, tapG:.09, up:.4 },
+    { id:"holypanda", name:"Holy Panda", short:"HOLY PANDA", feel:"Tactile", force:"67g", sound:"Snappy clack", tag:"SNAPPY", travel:"4.0mm", real:"holypanda", rate:1.0, rvol:1.05, lpReal:12000,
+      desc:"Real recording. A big snappy bump that snaps over like a twig, finishing with a crisp clack. Tactile lovers, this one pops.",
+      accent:"#565d7d", side:"#3d435f", deep:"#262b40", stem:"#eef1f6", tags:["clacky","tactile"],
+      vol:1, lp:5200, f0:390, f1:130, bg:.62, bd:.12, bdel:.018, cf:1520, cg:.20, cd:.07, nf:2300, ntype:"lowpass", ng:.47, nd:.075,
+      kf:3200, kg:.18, kd:.035, kdel:.009, bumpF:1900, bumpG:.6, bumpDel:.014, subG:.18, tapF:2600, tapG:.14, up:.48 },
+    { id:"inkblack", name:"Gateron Ink Black", short:"INK BLACK", feel:"Linear", force:"60g", sound:"Deep thock", tag:"DEEP THOCK", travel:"4.0mm", real:"blackink", rate:.98, rvol:1.05, lpReal:7000,
+      desc:"Real recording. A dark, deep, lubed thock — the Ink housing swallows the top end and leaves pure bottom-out warmth.",
+      accent:"#66738c", side:"#49536b", deep:"#2b3140", stem:"#1d212b", tags:["thocky","creamy"],
+      vol:1, lp:1900, f0:430, f1:105, bg:.9, bd:.17, bdel:.018, cf:680, cg:.07, cd:.05, nf:950, ntype:"lowpass", ng:.55, nd:.12,
+      kf:2600, kg:.05, kd:.025, kdel:.010, subG:.35, tapF:1800, tapG:.08, up:.38 },
+    { id:"boxnavy", name:"Kailh Box Navy", short:"BOX NAVY", feel:"Clicky", force:"75g", sound:"Deep click", tag:"DEEP CLICK", travel:"3.6mm", real:"boxnavy", rate:.97, rvol:1.1, lpReal:13000,
+      desc:"Real recording. The heavyweight box click — a thick tactile-bar click with a deep clacky body. A Blue that went to the gym.",
+      accent:"#4a7ddb", side:"#3560b8", deep:"#21407e", stem:"#2456b8", tags:["clacky","clicky","tactile"],
+      vol:1.05, lp:9000, f0:265, f1:102, bg:.56, bd:.12, bdel:.018, cf:1420, cg:.22, cd:.06, nf:2900, ntype:"bandpass", nq:1.5, ng:.48, nd:.07,
+      kf:3900, kg:.98, kd:.06, kdel:.015, bumpF:2100, bumpG:.62, bumpDel:.015, subG:.20, tapF:2400, tapG:.16, up:.55 },
+    { id:"mxbrown", name:"Cherry MX Brown", short:"MX BROWN", feel:"Tactile", force:"55g", sound:"Soft bump", tag:"SOFT BUMP", travel:"4.0mm", real:"mxbrown", rate:1.0, rvol:.95, lpReal:11000,
+      desc:"Real recording. A gentle bump you feel more than hear. Muted and polite — the quiet middle child of the MX family.",
+      accent:"#b08968", side:"#8f6a45", deep:"#62452a", stem:"#7a5230", tags:["tactile"],
+      vol:.9, lp:3600, f0:320, f1:115, bg:.52, bd:.105, bdel:.018, cf:1020, cg:.12, cd:.055, nf:1650, ntype:"lowpass", ng:.40, nd:.075,
+      kf:2400, kg:.06, kd:.03, kdel:.012, bumpF:1450, bumpG:.38, bumpDel:.020, subG:.12, tapF:2100, tapG:.10, up:.36 },
+    { id:"buckling", name:"IBM Buckling Spring", short:"MODEL M", feel:"Vintage", force:"70g", sound:"Springy boing", tag:"SPRINGY", travel:"4.0mm", real:"buckling", rate:1.0, rvol:1.05, lpReal:14000,
+      desc:"Real recording. The 1985 Model M legend — the barrel snaps, then the spring sings back. Retro hi-fi clack.",
+      accent:"#cbb287", side:"#a98f61", deep:"#75603c", stem:"#d9c9a3", tags:["clicky","softretro"],
+      vol:1, lp:8000, f0:245, f1:92, bg:.50, bd:.13, bdel:.018, bodyType:"triangle", cf:1250, cg:.16, cd:.06, nf:3050, ntype:"bandpass", nq:1.4, ng:.46, nd:.07,
+      kf:4550, kg:.85, kd:.045, kdel:.010, bumpF:2600, bumpG:.30, bumpDel:.020, springG:.5, springF:215, echoG:.28, subG:.18, tapF:2600, tapG:.18, up:.55 },
+    { id:"bluealps", name:"SKCM Blue Alps", short:"BLUE ALPS", feel:"Clicky", force:"70g", sound:"Retro click", tag:"RETRO CLICK", travel:"3.5mm", real:"bluealps", rate:1.0, rvol:1.05, lpReal:12000,
+      desc:"Real recording. The vintage Alps switch from 80s boards — a sharp, papery, musical click unlike any MX.",
+      accent:"#7d9cc4", side:"#5d7ea6", deep:"#3e5a7d", stem:"#5b84b8", tags:["clicky","softretro","clacky"],
+      vol:1, lp:9000, f0:300, f1:110, bg:.45, bd:.10, bdel:.018, cf:1700, cg:.22, cd:.06, nf:3600, ntype:"bandpass", nq:1.5, ng:.44, nd:.06,
+      kf:4300, kg:.8, kd:.05, kdel:.011, bumpF:2300, bumpG:.5, bumpDel:.014, springG:.12, springF:300, subG:.12, tapF:2800, tapG:.16, up:.5 },
+    { id:"redink", name:"Gateron Ink Red", short:"INK RED", feel:"Linear", force:"45g", sound:"Smooth clack", tag:"SMOOTH", travel:"4.0mm", real:"redink", rate:1.02, rvol:.95, lpReal:10000,
+      desc:"Real recording. A light, smooth linear in a deep Ink housing — clean travel, neat medium clack at the bottom.",
+      accent:"#ff7a66", side:"#e05745", deep:"#a83a2c", stem:"#d84a38", tags:["creamy"],
+      vol:.95, lp:4200, f0:350, f1:122, bg:.56, bd:.105, bdel:.016, cf:1120, cg:.15, cd:.055, nf:1850, ntype:"lowpass", ng:.42, nd:.075,
+      kf:2600, kg:.08, kd:.03, kdel:.010, subG:.15, tapF:2400, tapG:.12, up:.40 },
+    { id:"mxblack", name:"Cherry MX Black", short:"MX BLACK", feel:"Linear", force:"60g", sound:"Deep thud", tag:"DEEP THUD", travel:"4.0mm", real:"mxblack", rate:.96, rvol:1.05, lpReal:7000,
+      desc:"Real recording. Heavier spring, deeper bottom-out. A solid wooden thud with real weight behind it — old-school and satisfying.",
+      accent:"#4a5265", side:"#343b4a", deep:"#1f2431", stem:"#232836", tags:["thocky"],
+      vol:1, lp:1700, f0:255, f1:82, bg:.95, bd:.18, bdel:.018, cf:560, cg:.07, cd:.06, nf:780, ntype:"lowpass", ng:.62, nd:.14,
+      kf:1800, kg:.09, kd:.03, kdel:.010, subG:.45, tapF:1400, tapG:.09, up:.36 },
+    { id:"boba", name:"Boba U4 Silent", short:"BOBA U4", feel:"Silent tactile", force:"62g", sound:"Fluffy hush", tag:"FLUFFY SILENT", travel:"3.5mm", real:null,
+      desc:"Synthesized (no clean recording in the pack). A soft tactile bump wrapped in a fluffy silent jacket — you feel it, the room hears almost nothing.",
+      accent:"#9b6df0", side:"#7c4bd8", deep:"#552b9e", stem:"#7c3aed", tags:["silent","tactile"],
+      vol:.5, lp:1250, f0:390, f1:155, bg:.40, bd:.10, bdel:.018, batt:.008, cf:620, cg:.035, cd:.05, nf:850, ntype:"lowpass", ng:.24, nd:.095, natt:.006,
+      kf:1600, kg:.025, kd:.025, kdel:.012, bumpF:950, bumpG:.20, bumpDel:.022, subG:.08, tapF:1400, tapG:.04, up:.15 },
+    { id:"silentred", name:"Cherry MX Silent Red", short:"SILENT RED", feel:"Silent linear", force:"45g", sound:"Whisper", tag:"WHISPER", travel:"3.7mm", real:null,
+      desc:"Synthesized. Rubber-dampened and library-safe: normal Red travel, ending in a polite little puff.",
+      accent:"#fb7185", side:"#e55571", deep:"#a8364f", stem:"#ec6a92", tags:["silent"],
+      vol:.42, lp:1100, f0:310, f1:125, bg:.50, bd:.11, bdel:.016, batt:.007, cf:700, cg:.04, cd:.05, nf:950, ntype:"lowpass", ng:.30, nd:.105, natt:.005,
+      kf:1800, kg:.03, kd:.025, kdel:.010, subG:.10, tapF:1500, tapG:.04, up:.14 },
+    { id:"membrane", name:"Membrane Dome", short:"MEMBRANE", feel:"Rubber dome", force:"55g", sound:"Mushy swoosh", tag:"MUSHY", travel:"3.0mm", real:null,
+      desc:"Synthesized. The humble office keyboard: a soft mushy swoosh with no click at all — like pressing a tiny marshmallow.",
+      accent:"#93a5bb", side:"#74879f", deep:"#4c5d72", stem:"#66798f", tags:["silent","softretro"],
+      vol:.55, lp:750, f0:185, f1:82, bg:.32, bd:.19, bdel:.024, batt:.03, cf:330, cg:.02, cd:.08, nf:560, ntype:"lowpass", ng:.52, nd:.17, natt:.03,
+      kf:800, kg:0, kd:.03, kdel:.02, subG:.06, tapF:520, tapG:.07, up:.08 },
+    { id:"scissor", name:"Laptop Scissor", short:"SCISSOR", feel:"Low profile", force:"60g", sound:"Tiny click", tag:"TINY CLICK", travel:"1.4mm", real:null,
+      desc:"Synthesized. Chiclet-short travel with a tiny tick. Quick, shallow and precise — the sound of a laptop on a deadline.",
+      accent:"#6ec3ee", side:"#4b9fd4", deep:"#2f6f97", stem:"#b9c9d6", tags:["softretro"],
+      vol:.6, lp:7000, f0:660, f1:260, bg:.30, bd:.05, bdel:.012, batt:.002, cf:2250, cg:.16, cd:.035, nf:3100, ntype:"bandpass", nq:1.4, ng:.32, nd:.045,
+      kf:5200, kg:.38, kd:.028, kdel:.006, subG:.04, tapF:4200, tapG:.14, up:.26 }
+  ];
+
+  /* ================= STATE ================= */
+  var stageEl = document.getElementById("stageEl");
+  var keycapEl = document.getElementById("keycapEl");
+  var keyLetterEl = document.getElementById("keyLetterEl");
+  var keySubEl = document.getElementById("keySubEl");
+  var speechEl = document.getElementById("speechEl");
+  var countEl = document.getElementById("countEl");
+  var comboEl = document.getElementById("comboEl");
+  var particleLayerEl = document.getElementById("particleLayerEl");
+  var gridEl = document.getElementById("switchGridEl");
+  var volInputEl = document.getElementById("volInputEl");
+  var volValEl = document.getElementById("volValEl");
+  var upToggleEl = document.getElementById("upToggleEl");
+  var vibToggleEl = document.getElementById("vibToggleEl");
+
+  var current = SWITCHES[0];
+  var currentFilter = "all";
+  var count = 0, combo = 0, lastPressAt = 0;
+  var pointerActive = false;
+  var physCodes = {};
+  var volume = 0.85;
+
+  /* ================= AUDIO ENGINE ================= */
+  var AC = null, master = null, noiseBuf = null;
+  var bufCache = {};   // "cream-p0" -> {buf, norm}
+  var bufLoading = {}; // key -> Promise
+
+  function ensureAudio(){
+    if (!AC){
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      AC = new Ctx();
+      var comp = AC.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 8;
+      comp.attack.value = 0.003; comp.release.value = 0.18;
+      master = AC.createGain();
+      master.gain.value = volume;
+      master.connect(comp); comp.connect(AC.destination);
+      noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      loadReal(current); // warm up recordings in the background
+    }
+    if (AC.state === "suspended") AC.resume();
+    return AC;
+  }
+
+  /* ---- real recordings ---- */
+  function computeNorm(buf){
+    var d = buf.getChannelData(0);
+    var peak = 0, ss = 0;
+    for (var i = 0; i < d.length; i++){ var a = Math.abs(d[i]); if (a > peak) peak = a; ss += d[i]*d[i]; }
+    var rms = Math.sqrt(ss / Math.max(1, d.length));
+    if (peak < 1e-5 || rms < 1e-6) return 1;
+    return Math.max(0.3, Math.min(0.05 / rms, 0.92 / peak, 14));
+  }
+  function loadOne(key){
+    if (bufCache[key] || bufLoading[key]) return bufLoading[key] || Promise.resolve(true);
+    bufLoading[key] = fetch("src/audio/real/" + key + ".mp3")
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function(ab){ return AC.decodeAudioData(ab); })
+      .then(function(buf){ bufCache[key] = { buf: buf, norm: computeNorm(buf) }; return true; })
+      .catch(function(){ return false; });
+    return bufLoading[key];
+  }
+  function loadReal(sw){
+    if (!sw || !sw.real || !AC) return Promise.resolve(false);
+    var jobs = [];
+    for (var i = 0; i < 5; i++) jobs.push(loadOne(sw.real + "-p" + i));
+    jobs.push(loadOne(sw.real + "-r0"));
+    return Promise.all(jobs).then(function(){ return !!bufCache[sw.real + "-p0"]; });
+  }
+  function playRecorded(entry, rate, volScale, lpFreq){
+    var src = AC.createBufferSource();
+    src.buffer = entry.buf;
+    src.playbackRate.value = rate;
+    var flt = AC.createBiquadFilter();
+    flt.type = "lowpass"; flt.frequency.value = lpFreq || 15000; flt.Q.value = 0.4;
+    var g = AC.createGain();
+    g.gain.value = entry.norm * volScale;
+    src.connect(flt); flt.connect(g); g.connect(master);
+    src.start();
+  }
+  function playRealDown(sw, vel){
+    if (!sw.real) return false;
+    var ready = [];
+    for (var i = 0; i < 5; i++){ var e = bufCache[sw.real + "-p" + i]; if (e) ready.push(e); }
+    if (!ready.length) return false;
+    var entry = ready[Math.floor(Math.random() * ready.length)];
+    playRecorded(entry, (sw.rate || 1) * (0.97 + Math.random() * 0.06), (sw.rvol || 1) * vel, sw.lpReal || 15000);
+    return true;
+  }
+  function playRealUp(sw, vel){
+    if (!sw.real || !upToggleEl.checked) return false;
+    var entry = bufCache[sw.real + "-r0"];
+    if (!entry) return false;
+    playRecorded(entry, (sw.rate || 1) * (1.0 + Math.random() * 0.05), (sw.rvol || 1) * vel * 0.95, sw.lpReal || 15000);
+    return true;
+  }
+
+  /* ---- synthesized fallback ---- */
+  function envGain(t, peak, decay, attack){
+    var g = AC.createGain();
+    attack = attack || 0.003;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    return g;
+  }
+  function tone(dest, t, type, f0, f1, peak, decay, attack){
+    var o = AC.createOscillator();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(Math.max(20, f0), t);
+    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + decay * 0.85);
+    var g = envGain(t, peak, decay, attack);
+    o.connect(g); g.connect(dest);
+    o.start(t); o.stop(t + decay + 0.06);
+  }
+  function noise(dest, t, o){
+    var src = AC.createBufferSource();
+    src.buffer = noiseBuf; src.loop = true;
+    src.playbackRate.value = 0.9 + Math.random() * 0.2;
+    var flt = AC.createBiquadFilter();
+    flt.type = o.type || "lowpass";
+    flt.frequency.value = o.f;
+    flt.Q.value = o.q || 0.8;
+    var g = envGain(t, o.peak, o.decay, o.attack);
+    src.connect(flt); flt.connect(g); g.connect(dest);
+    src.start(t, Math.random() * 0.7);
+    src.stop(t + o.decay + 0.06);
+  }
+  function makeBus(sw, gainScale, lpMul){
+    var bus = AC.createGain();
+    bus.gain.value = gainScale;
+    var lp = AC.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = Math.min(16000, (sw.lp || 9000) * (lpMul || 1));
+    lp.Q.value = 0.4;
+    bus.connect(lp); lp.connect(master);
+    setTimeout(function(){ try { bus.disconnect(); } catch(e){} }, 1200);
+    return bus;
+  }
+  function synthDown(sw, vel){
+    var t = AC.currentTime + 0.001;
+    var p = 0.96 + Math.random() * 0.08;
+    var bus = makeBus(sw, (sw.vol || 1) * vel * (0.92 + Math.random() * 0.16), 1);
+    if (sw.tapG > 0) noise(bus, t, { f:(sw.tapF || 2600) * p, type:"bandpass", q:1.1, peak:sw.tapG, decay:0.028, attack:0.001 });
+    if (sw.kg > 0) noise(bus, t + (sw.kdel || 0.012), { f:sw.kf * p, type:"bandpass", q:1.9, peak:sw.kg, decay:sw.kd || 0.045, attack:0.001 });
+    if (sw.bumpG > 0) noise(bus, t + (sw.bumpDel || 0.018), { f:(sw.bumpF || 1800) * p, type:"bandpass", q:1.4, peak:sw.bumpG, decay:0.055, attack:0.002 });
+    var bt = t + (sw.bdel || 0.016);
+    tone(bus, bt, sw.bodyType || "sine", sw.f0 * p, sw.f1 * p, sw.bg, sw.bd, sw.batt || 0.004);
+    if (sw.cg > 0) tone(bus, bt, "sine", sw.cf * p, sw.cf * 0.72 * p, sw.cg, sw.cd || 0.06, 0.002);
+    if (sw.subG > 0) tone(bus, bt, "sine", sw.f0 * 0.52 * p, sw.f1 * 0.6 * p, sw.subG, sw.bd * 0.9, 0.004);
+    noise(bus, bt, { f:(sw.nf || 1500) * p, type:sw.ntype || "lowpass", q:sw.nq || 0.7, peak:sw.ng || 0.4, decay:sw.nd || 0.09, attack:sw.natt || 0.002 });
+    if (sw.springG > 0){
+      tone(bus, bt + 0.004, "triangle", sw.springF * p, sw.springF * 0.52 * p, sw.springG * 0.55, 0.28, 0.002);
+      noise(bus, bt, { f:3200 * p, type:"bandpass", q:3, peak:sw.springG * 0.4, decay:0.12, attack:0.001 });
+    }
+    if (sw.echoG > 0){
+      var et = bt + 0.075;
+      noise(bus, et, { f:sw.kf * p, type:"bandpass", q:1.8, peak:sw.echoG, decay:0.045, attack:0.001 });
+      tone(bus, et, "triangle", sw.springF * 0.9 * p, sw.springF * 0.5 * p, sw.echoG * 0.5, 0.16, 0.002);
+    }
+  }
+  function synthUp(sw, vel){
+    var ug = sw.up || 0.3;
+    if (ug < 0.03) return;
+    var t = AC.currentTime + 0.001;
+    var p = 0.98 + Math.random() * 0.07;
+    var bus = makeBus(sw, (sw.vol || 1) * vel * ug * 1.6, 1.35);
+    noise(bus, t, { f:2400 * p, type:"bandpass", q:1.1, peak:0.32, decay:0.045, attack:0.001 });
+    if (sw.kg > 0) noise(bus, t + 0.004, { f:(sw.kf || 4000) * 1.08 * p, type:"bandpass", q:1.8, peak:sw.kg * 0.35, decay:0.03, attack:0.001 });
+    tone(bus, t + 0.01, "sine", sw.f0 * 1.45 * p, sw.f1 * 1.3 * p, sw.bg * 0.32, Math.max(0.04, sw.bd * 0.55), 0.003);
+    noise(bus, t + 0.008, { f:1500 * p, type:"lowpass", q:0.7, peak:0.22, decay:0.05, attack:0.002 });
+    if (sw.springG > 0) tone(bus, t + 0.006, "triangle", sw.springF * 1.25 * p, sw.springF * 0.7 * p, sw.springG * 0.4, 0.13, 0.002);
+  }
+
+  function playDown(sw, vel){
+    if (!ensureAudio()) return;
+    vel = vel || 1;
+    if (!playRealDown(sw, vel)){
+      loadReal(sw);
+      synthDown(sw, vel);
+    }
+  }
+  function playUp(sw, vel){
+    if (!AC || !upToggleEl.checked) return;
+    vel = vel || 1;
+    if (!playRealUp(sw, vel)) synthUp(sw, vel);
+  }
+
+  /* ================= SPEECH + PARTICLES ================= */
+  var MILESTONES = {
+    1:"CLACK! Did you hear that? ♪", 5:"Ooh, we are warming up!", 10:"10 clacks! A natural!",
+    25:"25! Certified keyboard cutie!", 50:"50 clacks! The key believes in you!",
+    100:"100 CLACKS! LEGENDARY MASHING!", 200:"200!! Unstoppable. Simply unstoppable."
+  };
+  var CHEERS = ["That felt amazing!", "Again! Again!", "Squishy happiness ♡", "Music to my ears ♪",
+    "You press, I sing!", "So satisfying...", "Clack clack clack!", "My favorite sound!"];
+  function say(text){
+    speechEl.textContent = text;
+    speechEl.classList.remove("pop");
+    void speechEl.offsetWidth;
+    speechEl.classList.add("pop");
+  }
+  var CELEBRATIONS = ["Simply lovely!", "Absolutely adorable!", "Cuteness overload!", "Pure magic!", "Superstar clacker!", "Unstoppably cute!"];
+  var celebrateEl = document.getElementById("celebrateEl");
+  var celebrateWordEl = document.getElementById("celebrateWordEl");
+  var celebrateSubEl = document.getElementById("celebrateSubEl");
+  var celebrateTimer = null;
+  function celebrate(count, word){
+    celebrateWordEl.innerHTML = "";
+    for (var i = 0; i < word.length; i++){
+      var sp = document.createElement("span");
+      sp.textContent = word[i] === " " ? "\u00A0" : word[i];
+      sp.style.animationDelay = (i * 45) + "ms";
+      celebrateWordEl.appendChild(sp);
+    }
+    celebrateSubEl.textContent = count + " CLACKS ♡";
+    celebrateEl.hidden = false;
+    celebrateEl.classList.remove("show");
+    void celebrateEl.offsetWidth;
+    celebrateEl.classList.add("show");
+    if (celebrateTimer) clearTimeout(celebrateTimer);
+    celebrateTimer = setTimeout(function(){ celebrateEl.classList.remove("show"); celebrateEl.hidden = true; }, 2650);
+  }
+  var PARTICLE_GLYPHS = ["♥", "★", "♪", "✦", "♡"];
+  var PARTICLE_COLORS = ["#ff8fab", "#ffc94d", "#a78bfa", "#5ec9a7", "#5aa7ff"];
+  function burst(n, power){
+    var rect = keycapEl.getBoundingClientRect();
+    var srect = stageEl.getBoundingClientRect();
+    var cx = rect.left - srect.left + rect.width / 2;
+    var cy = rect.top - srect.top + rect.height / 2;
+    for (var i = 0; i < n; i++){
+      var el = document.createElement("span");
+      el.className = "particle";
+      el.textContent = PARTICLE_GLYPHS[Math.floor(Math.random() * PARTICLE_GLYPHS.length)];
+      el.style.left = cx + "px";
+      el.style.top = cy + "px";
+      el.style.color = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+      el.style.fontSize = (19 + Math.random() * 23) + "px";
+      particleLayerEl.appendChild(el);
+      var ang = Math.random() * Math.PI * 2;
+      var dist = (60 + Math.random() * 95) * (power || 1);
+      var dx = Math.cos(ang) * dist;
+      var dy = Math.sin(ang) * dist - 34 * (power || 1);
+      var rot = (Math.random() * 160 - 80);
+      var anim = el.animate([
+        { transform:"translate(-50%,-50%) rotate(0deg) scale(.5)", opacity:1 },
+        { transform:"translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) rotate(" + rot + "deg) scale(1.15)", opacity:0 }
+      ], { duration: 620 + Math.random() * 420, easing:"cubic-bezier(.17,.84,.44,1)" });
+      (function(node){ anim.onfinish = function(){ node.remove(); }; })(el);
+    }
+  }
+
+  /* ================= PRESS LOGIC ================= */
+  function isDown(){ return pointerActive || Object.keys(physCodes).length > 0; }
+
+  function pressDown(letter, velocity){
+    playDown(current, velocity || (0.93 + Math.random() * 0.12));
+    keycapEl.classList.add("pressed");
+    stageEl.classList.add("pressing");
+    if (letter) keyLetterEl.textContent = letter;
+    burst(6 + Math.floor(Math.random() * 4), 1);
+
+    var now = Date.now();
+    combo = (now - lastPressAt < 850) ? combo + 1 : 1;
+    lastPressAt = now;
+    count++;
+    countEl.textContent = count;
+    comboEl.textContent = combo >= 5 ? "· ×" + combo + " combo!" : "";
+
+    if (count % 100 === 0){
+      var word = CELEBRATIONS[((count / 100) - 1) % CELEBRATIONS.length];
+      say(word);
+      celebrate(count, word);
+      burst(34, 2);
+    }
+    else if (MILESTONES[count]){ say(MILESTONES[count]); if (count >= 50) burst(24, 1.7); }
+    else if (Math.random() < 0.1 && combo < 4) say(CHEERS[Math.floor(Math.random() * CHEERS.length)]);
+
+    if (vibToggleEl.checked && navigator.vibrate) { try { navigator.vibrate(8); } catch(e){} }
+  }
+  function pressUp(){
+    keycapEl.classList.remove("pressed");
+    stageEl.classList.remove("pressing");
+    if (AC) playUp(current, 0.9);
+  }
+
+  keycapEl.addEventListener("pointerdown", function(e){
+    e.preventDefault();
+    try { keycapEl.setPointerCapture(e.pointerId); } catch(err){}
+    pointerActive = true;
+    pressDown(null, 1);
+  });
+  function endPointer(){
+    if (!pointerActive) return;
+    pointerActive = false;
+    if (!isDown()) pressUp();
+  }
+  keycapEl.addEventListener("pointerup", endPointer);
+  keycapEl.addEventListener("pointercancel", endPointer);
+  keycapEl.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+  var IGNORE_KEYS = { Shift:1, Control:1, Alt:1, Meta:1, CapsLock:1, NumLock:1, ScrollLock:1 };
+  window.addEventListener("keydown", function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (IGNORE_KEYS[e.key]) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" && e.target.type === "range" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+    var ae = document.activeElement;
+    if (ae && (ae.classList.contains("switch-card") || ae.classList.contains("filter-btn")) && (e.key === " " || e.key === "Enter")) return;
+    if (e.key === " " || e.key.indexOf("Arrow") === 0) e.preventDefault();
+    var letter = e.key === " " ? "␣"
+      : e.key.length === 1 ? e.key.toUpperCase()
+      : e.key === "Enter" ? "⏎"
+      : e.key === "Backspace" ? "⌫"
+      : e.key === "Tab" ? "⇥"
+      : e.key === "Escape" ? "esc"
+      : null;
+    physCodes[e.code] = true;
+    pressDown(letter, e.repeat ? 0.72 : 1);
+  });
+  window.addEventListener("keyup", function(e){
+    if (IGNORE_KEYS[e.key]) return;
+    delete physCodes[e.code];
+    if (!isDown()) pressUp();
+  });
+  window.addEventListener("blur", function(){
+    physCodes = {}; pointerActive = false; pressUp();
+  });
+
+  setInterval(function(){
+    if (combo > 0 && Date.now() - lastPressAt > 950){ combo = 0; comboEl.textContent = ""; }
+  }, 250);
+
+  /* ================= TILT / LOOK / BLINK ================= */
+  stageEl.addEventListener("pointermove", function(e){
+    var rect = keycapEl.getBoundingClientRect();
+    var dx = ((e.clientX - (rect.left + rect.width / 2)) / rect.width) * 2;
+    var dy = ((e.clientY - (rect.top + rect.height / 2)) / rect.height) * 2;
+    dx = Math.max(-1, Math.min(1, dx)); dy = Math.max(-1, Math.min(1, dy));
+    keycapEl.style.setProperty("--ry", (dx * 4).toFixed(2) + "deg");
+    keycapEl.style.setProperty("--rx", (-dy * 3).toFixed(2) + "deg");
+    keycapEl.style.setProperty("--lookX", (dx * 4).toFixed(2) + "px");
+    keycapEl.style.setProperty("--lookY", (dy * 3).toFixed(2) + "px");
+  });
+  stageEl.addEventListener("pointerleave", function(){
+    keycapEl.style.setProperty("--ry", "0deg");
+    keycapEl.style.setProperty("--rx", "0deg");
+    keycapEl.style.setProperty("--lookX", "0px");
+    keycapEl.style.setProperty("--lookY", "0px");
+  });
+
+  (function blinkLoop(){
+    setTimeout(function(){
+      keycapEl.classList.add("blink");
+      setTimeout(function(){ keycapEl.classList.remove("blink"); }, 150);
+      blinkLoop();
+    }, 2300 + Math.random() * 2400);
+  })();
+
+  /* ================= SWITCH SELECTION ================= */
+  function applyTheme(sw){
+    var root = document.documentElement.style;
+    root.setProperty("--accent", sw.accent);
+    root.setProperty("--side", sw.side);
+    root.setProperty("--deep", sw.deep);
+    root.setProperty("--stem", sw.stem);
+  }
+  function renderInfo(sw){
+    document.getElementById("nowNameEl").textContent = sw.name;
+    document.getElementById("nowDescEl").textContent = sw.desc;
+    document.getElementById("specFeelEl").textContent = sw.feel;
+    document.getElementById("specForceEl").textContent = sw.force;
+    document.getElementById("specSoundEl").textContent = sw.sound;
+    document.getElementById("specTravelEl").textContent = sw.travel;
+    var kicker = document.getElementById("nowKickerEl");
+    kicker.textContent = sw.real ? "♪ REAL RECORDING" : "♪ SYNTHESIZED SOUND";
+    kicker.classList.toggle("real", !!sw.real);
+    keySubEl.textContent = sw.short;
+  }
+  function markSelectedCard(){
+    var cards = gridEl.querySelectorAll(".switch-card");
+    for (var i = 0; i < cards.length; i++)
+      cards[i].classList.toggle("selected", cards[i].getAttribute("data-id") === current.id);
+  }
+  function animateKeyPreview(){
+    keycapEl.classList.add("pressed");
+    stageEl.classList.add("pressing");
+    burst(8, 0.9);
+    setTimeout(function(){
+      keycapEl.classList.remove("pressed");
+      stageEl.classList.remove("pressing");
+    }, 210);
+  }
+  function selectSwitch(id, preview){
+    var sw = null;
+    for (var i = 0; i < SWITCHES.length; i++) if (SWITCHES[i].id === id) sw = SWITCHES[i];
+    if (!sw) return;
+    current = sw;
+    applyTheme(sw);
+    renderInfo(sw);
+    markSelectedCard();
+    if (preview){
+      ensureAudio();
+      loadReal(sw).then(function(){
+        playDown(sw, 0.95);
+        animateKeyPreview();
+        setTimeout(function(){ playUp(sw, 0.9); }, 230);
+      });
+      say(sw.sound + " — that's the " + sw.short + "! ♪");
+    }
+  }
+
+  function renderCards(){
+    gridEl.innerHTML = "";
+    SWITCHES.forEach(function(sw){
+      if (currentFilter !== "all" && sw.tags.indexOf(currentFilter) === -1) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "switch-card" + (sw.id === current.id ? " selected" : "");
+      btn.setAttribute("data-id", sw.id);
+      btn.setAttribute("aria-label", "Switch to " + sw.name + ", " + sw.sound + (sw.real ? ", real recording" : ", synthesized"));
+      btn.innerHTML =
+        '<span class="src-badge ' + (sw.real ? "real" : "synth") + '">' + (sw.real ? "♪ REAL" : "SYNTH") + '</span>' +
+        '<span class="mini-key" style="--mini:' + sw.accent + ';--mini-stem:' + sw.stem + '">' +
+          '<span class="mini-plus"><i></i></span>' +
+        '</span>' +
+        '<span class="card-name">' + sw.name + '</span>' +
+        '<span class="card-meta">' + sw.feel + ' · ' + sw.force + '</span>' +
+        '<span class="card-tag" style="--mini:' + sw.accent + '">' + sw.tag + '</span>';
+      btn.addEventListener("click", function(){
+        selectSwitch(sw.id, true);
+        btn.blur();
+      });
+      gridEl.appendChild(btn);
+    });
+  }
+
+  document.getElementById("filtersEl").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".filter-btn") : null;
+    if (!btn) return;
+    var btns = this.querySelectorAll(".filter-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i] === btn);
+    currentFilter = btn.getAttribute("data-filter");
+    renderCards();
+    btn.blur();
+  });
+
+  document.getElementById("randomBtnEl").addEventListener("click", function(){
+    var pool = SWITCHES.filter(function(s){ return s.id !== current.id; });
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    currentFilter = "all";
+    var btns = document.querySelectorAll(".filter-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-filter") === "all");
+    renderCards();
+    selectSwitch(pick.id, true);
+    say("The dice chose... " + pick.name + "! ♪");
+    this.blur();
+  });
+
+  /* ================= CONTROLS ================= */
+  volInputEl.addEventListener("input", function(){
+    volume = this.value / 100;
+    volValEl.textContent = this.value + "%";
+    if (master) master.gain.setTargetAtTime(volume, AC.currentTime, 0.03);
+  });
+  upToggleEl.addEventListener("change", function(){ this.blur(); });
+  vibToggleEl.addEventListener("change", function(){ this.blur(); });
+
+  /* ================= INIT ================= */
+  applyTheme(current);
+  renderInfo(current);
+  renderCards();
+})();
+</script>
